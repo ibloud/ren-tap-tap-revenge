@@ -1,3 +1,259 @@
-:root{color-scheme:dark;font:18px/1.6 system-ui,sans-serif;background:#10151a;color:#edf3fa}body{margin:0}body>a{display:block;padding:8px 24px}main{max-width:760px;margin:auto;padding:24px}a{color:#a9e8e7}section{padding:20px 0;border-top:1px solid #647482}h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.2}label{display:block;margin-top:12px}input,select,textarea,button{font:inherit;color:inherit;max-width:100%;box-sizing:border-box;background:#1e2a35;border:1px solid #879aa9;border-radius:5px;padding:10px}input,select,textarea{display:block;width:100%;margin:8px 0}button{min-height:48px;cursor:pointer;border-color:#a9e8e7}button:disabled{opacity:.5;cursor:default}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}*:focus-visible{outline:3px solid #ffe482;outline-offset:4px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid #647482}.table-wrap{overflow:auto}li{margin:12px 0}
+/* Shared stylesheet. The original exercise and legacy game keep isolated layouts. */
+:root:where(html.rhythm-lesson){color-scheme:dark;font:18px/1.6 system-ui,sans-serif;background:#10151a;color:#edf3fa}:where(html.rhythm-lesson) body{margin:0}:where(html.rhythm-lesson) body>a{display:block;padding:8px 24px}:where(html.rhythm-lesson) main{max-width:760px;margin:auto;padding:24px}:where(html.rhythm-lesson) a{color:#a9e8e7}:where(html.rhythm-lesson) section{padding:20px 0;border-top:1px solid #647482}:where(html.rhythm-lesson) h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.2}:where(html.rhythm-lesson) label{display:block;margin-top:12px}:where(html.rhythm-lesson) input,:where(html.rhythm-lesson) select,:where(html.rhythm-lesson) textarea,:where(html.rhythm-lesson) button{font:inherit;color:inherit;max-width:100%;box-sizing:border-box;background:#1e2a35;border:1px solid #879aa9;border-radius:5px;padding:10px}:where(html.rhythm-lesson) input,:where(html.rhythm-lesson) select,:where(html.rhythm-lesson) textarea{display:block;width:100%;margin:8px 0}:where(html.rhythm-lesson) button{min-height:48px;cursor:pointer;border-color:#a9e8e7}:where(html.rhythm-lesson) button:disabled{opacity:.5;cursor:default}:where(html.rhythm-lesson) .actions{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}:where(html.rhythm-lesson) *:focus-visible{outline:3px solid #ffe482;outline-offset:4px}:where(html.rhythm-lesson) table{width:100%;border-collapse:collapse}:where(html.rhythm-lesson) th,:where(html.rhythm-lesson) td{text-align:left;padding:10px;border-bottom:1px solid #647482}:where(html.rhythm-lesson) .table-wrap{overflow:auto}:where(html.rhythm-lesson) li{margin:12px 0}
 
-html{scroll-padding-top:1rem}details{border:1px solid #647482;border-radius:5px;padding:12px;margin:16px 0}summary{cursor:pointer;font-weight:600}#controller{scroll-margin-top:1rem}#midi-status{border-left:3px solid #a9e8e7;padding-left:12px}#midi-last{font-variant-numeric:tabular-nums}button,input,select{scroll-margin:1rem}@media(max-width:480px){main{padding:16px}}
+html:where(html.rhythm-lesson){scroll-padding-top:1rem}:where(html.rhythm-lesson) details{border:1px solid #647482;border-radius:5px;padding:12px;margin:16px 0}:where(html.rhythm-lesson) summary{cursor:pointer;font-weight:600}:where(html.rhythm-lesson) #controller{scroll-margin-top:1rem}:where(html.rhythm-lesson) #midi-status{border-left:3px solid #a9e8e7;padding-left:12px}:where(html.rhythm-lesson) #midi-last{font-variant-numeric:tabular-nums}:where(html.rhythm-lesson) button,:where(html.rhythm-lesson) input,:where(html.rhythm-lesson) select{scroll-margin:1rem}@media(max-width:480px){:where(html.rhythm-lesson) main{padding:16px}}
+
+/* Legacy game: menu presentation only; canvas geometry is unchanged. */
+:root:where(html.rhythm-game) {
+    --bg-dark: #07080b;
+    --bg-panel: rgba(18, 20, 28, 0.85);
+    --text-main: #f0f2f5;
+    --text-muted: #8b8f9e;
+    --accent-crimson: #ff2e4d;
+    --accent-cyan: #00f2fe;
+    --accent-purple: #b388ff;
+    --accent-gold: #ffbe0b;
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --glow-crimson: rgba(255, 46, 77, 0.5);
+    --glow-cyan: rgba(0, 242, 254, 0.5);
+    --glow-gold: rgba(255, 190, 11, 0.5);
+}
+
+:where(html.rhythm-game) body {
+    background-color: var(--bg-dark);
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(255, 46, 77, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(0, 242, 254, 0.08) 0%, transparent 40%);
+    color: var(--text-main);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    user-select: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+:where(html.rhythm-game) #gameContainer {
+    position: relative;
+    width: min(450px, calc(100vw - 24px), calc((100vh - 24px) * 0.6));
+    aspect-ratio: 3 / 5;
+    height: auto;
+    max-height: calc(100vh - 24px);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(0, 242, 254, 0.05);
+    border: 1px solid var(--border-subtle);
+}
+
+:where(html.rhythm-game) #gameCanvas {
+    background: linear-gradient(180deg, #0d0f17 0%, #050608 100%);
+    margin: 0 auto;
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+:where(html.rhythm-game) .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(7, 8, 11, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    justify-content: safe center;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 8px;
+    align-items: center;
+    z-index: 10;
+}
+
+:where(html.rhythm-game) .hidden { display: none !important; }
+
+:where(html.rhythm-game) h1 {
+    color: var(--text-main);
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    margin: 0 0 4px 0;
+    font-weight: 900;
+    text-shadow: 0 0 20px var(--glow-cyan);
+    background: linear-gradient(135deg, #fff 0%, #8b8f9e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+:where(html.rhythm-game) h2 {
+    color: var(--accent-cyan);
+    font-size: 13px;
+    margin-bottom: 25px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+:where(html.rhythm-game) .btn {
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+    color: var(--text-main);
+    border: 1px solid var(--accent-cyan);
+    padding: 12px 30px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    margin: 6px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 4px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+:where(html.rhythm-game) .btn:hover {
+    background: var(--accent-cyan);
+    color: var(--bg-dark);
+    box-shadow: 0 0 25px var(--glow-cyan);
+    transform: translateY(-2px);
+}
+
+:where(html.rhythm-game) .btn.danger { border-color: var(--accent-crimson); }
+:where(html.rhythm-game) .btn.danger:hover {
+    background: var(--accent-crimson);
+    color: var(--text-main);
+    box-shadow: 0 0 25px var(--glow-crimson);
+}
+
+:where(html.rhythm-game) .btn.purple { border-color: var(--accent-purple); }
+:where(html.rhythm-game) .btn.purple:hover {
+    background: var(--accent-purple);
+    color: var(--bg-dark);
+    box-shadow: 0 0 25px rgba(179, 136, 255, 0.6);
+}
+
+:where(html.rhythm-game) .song-card {
+    border: 1px solid var(--border-subtle);
+    padding: 14px 18px;
+    margin: 6px 0;
+    cursor: pointer;
+    width: min(338px, 100%);
+    box-sizing: border-box;
+    flex-shrink: 0;
+    background: var(--bg-panel);
+    transition: all 0.25s ease;
+    border-radius: 8px;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+:where(html.rhythm-game) .song-card:hover {
+    border-color: var(--accent-cyan);
+    background: rgba(0, 242, 254, 0.08);
+    transform: translateX(3px);
+}
+
+:where(html.rhythm-game) .song-card h3 { color: var(--text-main); margin: 0 0 4px 0; font-size: 15px; font-weight: 700; }
+:where(html.rhythm-game) .song-card p { margin: 0; color: var(--text-muted); font-size: 11px; letter-spacing: 1px; }
+
+:where(html.rhythm-game) #pauseBtn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 5;
+    background: rgba(18, 20, 28, 0.6);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    padding: 6px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+}
+
+:where(html.rhythm-game) .controls {
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-top: 25px;
+    line-height: 2;
+    letter-spacing: 1.5px;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+:where(html.rhythm-game) .controls span { color: var(--accent-cyan); font-weight: 700; }
+
+:where(html.rhythm-game) #hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    pointer-events: none;
+    z-index: 4;
+    text-align: left;
+}
+
+:where(html.rhythm-game) #scoreDisplay { font-size: 26px; color: var(--text-main); font-weight: 800; }
+:where(html.rhythm-game) #comboDisplay { font-size: 14px; color: var(--accent-gold); height: 20px; font-weight: 700; text-transform: uppercase; }
+
+/* Charting Editor HUD overlay */
+:where(html.rhythm-game) #editorOverlay {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    z-index: 20;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    padding: 12px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+}
+
+:where(html.rhythm-game) .editor-row { display: flex; justify-content: space-between; align-items: center; }
+:where(html.rhythm-game) textarea#exportArea {
+    width: 95%;
+    height: 80px;
+    background: #000;
+    color: var(--accent-cyan);
+    border: 1px solid var(--border-subtle);
+    font-family: monospace;
+    font-size: 10px;
+    resize: none;
+    margin-top: 5px;
+}
+
+:where(html.rhythm-game) .overlay > * { flex-shrink: 0; }
+:where(html.rhythm-game) .lesson-link { color: #c8ffff; }
+:where(html.rhythm-game) .track-select { padding: 6px 12px; font-size: 10px; }
+:where(html.rhythm-game) .track-back { margin-top: 20px; }
+:where(html.rhythm-game) .score-label { font-size: 11px; color: var(--text-muted); letter-spacing: 2px; margin-bottom: 4px; }
+:where(html.rhythm-game) .score-total { color: var(--text-main); font-size: 36px; font-weight: 900; margin-bottom: 25px; }
+:where(html.rhythm-game) .editor-note-type { color: var(--accent-cyan); }
+:where(html.rhythm-game) .editor-button { padding: 4px 8px; font-size: 10px; }
+:where(html.rhythm-game) .btn:focus-visible,:where(html.rhythm-game)  .lesson-link:focus-visible { outline: 3px solid var(--accent-gold); outline-offset: 2px; }
+@media (max-width: 400px), (max-height: 520px) {
+  :where(html.rhythm-game) .overlay h1 { font-size: clamp(1rem, 5vw, 1.5rem); letter-spacing: .1em; overflow-wrap: anywhere; }
+  :where(html.rhythm-game) .overlay h2 { margin: 4px 0 8px; }
+  :where(html.rhythm-game) .song-card { padding: 6px; flex-wrap: wrap; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(html.rhythm-game) .btn,:where(html.rhythm-game)  .song-card { transition: none; }
+}
