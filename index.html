@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="rhythm-game">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,237 +15,7 @@
     <meta property="og:image:alt" content="The REN Experience rhythm-game project artwork">
     
     
-    <style>
-        :root {
-            --bg-dark: #07080b;
-            --bg-panel: rgba(18, 20, 28, 0.85);
-            --text-main: #f0f2f5;
-            --text-muted: #8b8f9e;
-            --accent-crimson: #ff2e4d;
-            --accent-cyan: #00f2fe;
-            --accent-purple: #b388ff;
-            --accent-gold: #ffbe0b;
-            --border-subtle: rgba(255, 255, 255, 0.1);
-            --glow-crimson: rgba(255, 46, 77, 0.5);
-            --glow-cyan: rgba(0, 242, 254, 0.5);
-            --glow-gold: rgba(255, 190, 11, 0.5);
-        }
-
-        body {
-            background-color: var(--bg-dark);
-            background-image: 
-                radial-gradient(circle at 20% 20%, rgba(255, 46, 77, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 80% 80%, rgba(0, 242, 254, 0.08) 0%, transparent 40%);
-            color: var(--text-main);
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            text-align: center;
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
-            user-select: none;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        #gameContainer {
-            position: relative;
-            width: min(450px, calc(100vw - 24px), calc((100vh - 24px) * 0.6));
-            aspect-ratio: 3 / 5;
-            height: auto;
-            max-height: calc(100vh - 24px);
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(0, 242, 254, 0.05);
-            border: 1px solid var(--border-subtle);
-        }
-
-        #gameCanvas {
-            background: linear-gradient(180deg, #0d0f17 0%, #050608 100%);
-            margin: 0 auto;
-            display: block;
-            width: 100%;
-            height: 100%;
-            touch-action: none;
-        }
-        
-        .overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(7, 8, 11, 0.88);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 10;
-        }
-        
-        .hidden { display: none !important; }
-
-        h1 { 
-            color: var(--text-main); 
-            font-size: 28px; 
-            text-transform: uppercase; 
-            letter-spacing: 5px;
-            margin: 0 0 4px 0;
-            font-weight: 900;
-            text-shadow: 0 0 20px var(--glow-cyan);
-            background: linear-gradient(135deg, #fff 0%, #8b8f9e 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        h2 { 
-            color: var(--accent-cyan); 
-            font-size: 13px; 
-            margin-bottom: 25px; 
-            font-weight: 500; 
-            letter-spacing: 3px; 
-            text-transform: uppercase;
-        }
-
-        .btn {
-            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
-            color: var(--text-main);
-            border: 1px solid var(--accent-cyan);
-            padding: 12px 30px;
-            font-size: 13px;
-            font-weight: 700;
-            font-family: inherit;
-            cursor: pointer;
-            margin: 6px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            border-radius: 4px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        }
-
-        .btn:hover { 
-            background: var(--accent-cyan); 
-            color: var(--bg-dark); 
-            box-shadow: 0 0 25px var(--glow-cyan);
-            transform: translateY(-2px);
-        }
-
-        .btn.danger { border-color: var(--accent-crimson); }
-        .btn.danger:hover { 
-            background: var(--accent-crimson); 
-            color: var(--text-main);
-            box-shadow: 0 0 25px var(--glow-crimson);
-        }
-
-        .btn.purple { border-color: var(--accent-purple); }
-        .btn.purple:hover { 
-            background: var(--accent-purple); 
-            color: var(--bg-dark);
-            box-shadow: 0 0 25px rgba(179, 136, 255, 0.6);
-        }
-
-        .song-card {
-            border: 1px solid var(--border-subtle);
-            padding: 14px 18px;
-            margin: 6px 0;
-            cursor: pointer;
-            width: 300px;
-            background: var(--bg-panel);
-            transition: all 0.25s ease;
-            border-radius: 8px;
-            text-align: left;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .song-card:hover { 
-            border-color: var(--accent-cyan); 
-            background: rgba(0, 242, 254, 0.08);
-            transform: translateX(3px);
-        }
-
-        .song-card h3 { color: var(--text-main); margin: 0 0 4px 0; font-size: 15px; font-weight: 700; }
-        .song-card p { margin: 0; color: var(--text-muted); font-size: 11px; letter-spacing: 1px; }
-
-        #pauseBtn {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            z-index: 5;
-            background: rgba(18, 20, 28, 0.6);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-muted);
-            padding: 6px 14px;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 11px;
-            letter-spacing: 1.5px;
-            font-weight: 700;
-            border-radius: 20px;
-            backdrop-filter: blur(4px);
-        }
-
-        .controls { 
-            color: var(--text-muted); 
-            font-size: 11px; 
-            margin-top: 25px; 
-            line-height: 2; 
-            letter-spacing: 1.5px;
-            background: rgba(255, 255, 255, 0.02);
-            padding: 10px 18px;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.04);
-        }
-
-        .controls span { color: var(--accent-cyan); font-weight: 700; }
-
-        #hud { 
-            position: absolute; 
-            top: 20px; 
-            left: 20px; 
-            pointer-events: none; 
-            z-index: 4; 
-            text-align: left; 
-        }
-
-        #scoreDisplay { font-size: 26px; color: var(--text-main); font-weight: 800; }
-        #comboDisplay { font-size: 14px; color: var(--accent-gold); height: 20px; font-weight: 700; text-transform: uppercase; }
-
-        /* Charting Editor HUD overlay */
-        #editorOverlay {
-            position: absolute;
-            bottom: 10px;
-            left: 10px;
-            right: 10px;
-            z-index: 20;
-            background: var(--bg-panel);
-            border: 1px solid var(--border-subtle);
-            padding: 12px;
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            font-size: 12px;
-        }
-
-        .editor-row { display: flex; justify-content: space-between; align-items: center; }
-        textarea#exportArea {
-            width: 95%;
-            height: 80px;
-            background: #000;
-            color: var(--accent-cyan);
-            border: 1px solid var(--border-subtle);
-            font-family: monospace;
-            font-size: 10px;
-            resize: none;
-            margin-top: 5px;
-        }
-    </style>
+    <link rel="stylesheet" href="lesson.css">
 
 <link rel="canonical" href="https://ibloud.github.io/ren-tap-tap-revenge/">
 <meta name="description" content="A fan-made rhythm-game engine and chart editor concept inspired by Ren&#x27;s music.">
@@ -275,7 +45,7 @@
         <div id="mainMenu" class="overlay">
             <h1>The REN Experience</h1>
             <h2>Rhythm & Charting Engine</h2>
-            <p><a href="lesson.html" style="color:#c8ffff">Play and edit the original music/code lesson →</a></p>
+            <p><a href="lesson.html" class="lesson-link">Play and edit the original music/code lesson →</a></p>
             <button class="btn" onclick="showSongSelect('play')">Play Tracks</button>
             <button class="btn purple" onclick="showSongSelect('edit')">Chart Editor</button>
             <div class="controls">
@@ -293,7 +63,7 @@
                     <h3>Chalk Outlines</h3>
                     <p>ACOUSTIC / SLOW</p>
                 </div>
-                <button class="btn" style="padding: 6px 12px; font-size: 10px;">SELECT</button>
+                <button class="track-select btn">SELECT</button>
             </div>
             
             <div class="song-card" onclick="selectTrack('money')">
@@ -301,10 +71,10 @@
                     <h3>Money Game Pt 2</h3>
                     <p>HIP-HOP / MID</p>
                 </div>
-                <button class="btn" style="padding: 6px 12px; font-size: 10px;">SELECT</button>
+                <button class="track-select btn">SELECT</button>
             </div>
             
-            <button class="btn danger" style="margin-top: 20px;" onclick="showMainMenu()">Back</button>
+            <button class="track-back btn danger" onclick="showMainMenu()">Back</button>
         </div>
 
         <div id="pauseMenu" class="overlay hidden">
@@ -317,21 +87,21 @@
         <div id="resultsMenu" class="overlay hidden">
             <h1>Track Complete</h1>
             <h2 id="resultsSongName"></h2>
-            <div style="font-size: 11px; color: var(--text-muted); letter-spacing: 2px; margin-bottom: 4px;">FINAL SCORE</div>
-            <h2 id="finalScore" style="color: var(--text-main); font-size: 36px; font-weight: 900; margin-bottom: 25px;">0</h2>
+            <div class="score-label">FINAL SCORE</div>
+            <h2 id="finalScore" class="score-total">0</h2>
             <button class="btn" onclick="showSongSelect('play')">Play Again</button>
             <button class="btn danger" onclick="showMainMenu()">Main Menu</button>
         </div>
 
         <div id="editorOverlay" class="hidden">
             <div class="editor-row">
-                <span>REC TYPE: <b id="noteTypeDisplay" style="color:var(--accent-cyan)">TAP</b></span>
+                <span>REC TYPE: <b id="noteTypeDisplay" class="editor-note-type">TAP</b></span>
                 <span>TIME: <b id="editorTimer">0.00s</b></span>
             </div>
             <div class="editor-row">
-                <button class="btn" style="padding:4px 8px; font-size:10px;" onclick="toggleEditorNoteType()">Type [T]</button>
-                <button class="btn purple" style="padding:4px 8px; font-size:10px;" onclick="exportBeatmap()">Export JSON</button>
-                <button class="btn danger" style="padding:4px 8px; font-size:10px;" onclick="quitToMenu()">Exit</button>
+                <button class="editor-button btn" onclick="toggleEditorNoteType()">Type [T]</button>
+                <button class="editor-button btn purple" onclick="exportBeatmap()">Export JSON</button>
+                <button class="editor-button btn danger" onclick="quitToMenu()">Exit</button>
             </div>
             <textarea id="exportArea" readonly placeholder="Exported chart JSON will render here..."></textarea>
         </div>
