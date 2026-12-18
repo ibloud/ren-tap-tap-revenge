@@ -2,10 +2,47 @@
   'use strict';
   const M = window.MusicCodeLesson, $ = id => document.getElementById(id);
   let chart = M.original(), context = null, nodes = [], playing = false, offset = 0, started = 0, used = [], cursor = 0, generation = 0;
-  let game = { steps: 0, pulses: 0 };
+  let game = { steps: 0, pulses: 0 }, silent = false, frame = 0, motes = [];
+  const view = $('mote-view'), motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function playhead() { return playing ? (silent ? performance.now() / 1000 : context.currentTime) - started : offset; }
+  function motionOn() { return view.open && !motion.matches; }
+  function paintMotes() {
+    const at = playhead();
+    for (const [index, { note, el }] of motes.entries()) {
+      const position = motionOn() && playing && !used.includes(index) && M.moteFrame(note, at);
+      el.hidden = !position;
+      if (!position) continue;
+      el.style.setProperty('--mote-x', position.x + '%');
+      el.style.setProperty('--mote-y', position.y + '%');
+      el.style.setProperty('--mote-scale', String(.7 + position.progress * .3));
+      el.classList.toggle('mote-ready', Math.abs(note.seconds - at) <= .22);
+    }
+  }
+  function syncMotes() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    paintMotes();
+    if (playing && motionOn()) frame = requestAnimationFrame(syncMotes);
+  }
+  function buildMotes() {
+    motes = M.timeline(chart).map(note => {
+      const el = document.createElement('span');
+      el.className = 'mote';
+      el.textContent = String(note.pitch % 3 + 1);
+      el.hidden = true;
+      return { note, el };
+    });
+    $('mote-cues').replaceChildren(...motes.map(mote => mote.el));
+    syncMotes();
+  }
+  function openMotesFromLink() { if (location.hash === '#mote-view') view.open = true; }
+  view.addEventListener('toggle', syncMotes);
+  motion.addEventListener('change', syncMotes);
+  window.addEventListener('hashchange', openMotesFromLink);
+  openMotesFromLink();
   const tell = t => { $('status').textContent = t; };
-  function time() { return playing ? Math.max(0, context.currentTime - started) : offset; }
-  function controls() { $('pause').disabled = !playing; $('tap').disabled = !playing; $('play').disabled = playing; }
+  function time() { return Math.max(0, playhead()); }
+  function controls() { $('pause').disabled = !playing; $('tap').disabled = !playing; $('play').disabled = playing; $('mote-silent').disabled = playing; syncMotes(); }
   function silence() { nodes.forEach(n => { try { n.stop(); } catch (_) {} }); nodes = []; }
   function stop() { generation++; silence(); playing = false; offset = 0; used = []; cursor = 0; game = { steps: 0, pulses: 0 }; showGame(); controls(); $('position').textContent = 'Ready at the beginning.'; }
   function showGame() { $('game-state').textContent = 'Steps: ' + game.steps + ' · Pulses: ' + game.pulses; }
@@ -24,22 +61,31 @@
     $('tempo').value = chart.tempo; $('pitch').value = chart.notes[0].pitch; $('duration').value = chart.notes[0].duration; $('action').value = chart.notes[0].action;
     $('chart').value = JSON.stringify(chart, null, 2); $('notes').replaceChildren();
     chart.notes.forEach((n, i) => { const row = document.createElement('tr'); [i + 1, n.beat, n.pitch, n.duration, n.action].forEach(v => { const cell = document.createElement('td'); cell.textContent = v; row.append(cell); }); $('notes').append(row); });
+    buildMotes();
   }
   $('play').addEventListener('click', async () => {
     const token = ++generation;
     try {
       await audio(); if (token !== generation) return;
       silence(); if (offset >= M.duration(chart)) offset = 0;
-      started = context.currentTime + .1 - offset; playing = true;
+      silent = false;
+      started = context.currentTime + (motionOn() && offset === 0 ? M.MOTE_LEAD : .1) - offset; playing = true;
       for (const n of M.timeline(chart)) { const end = n.seconds + n.length; if (end > offset) tone(n, started + Math.max(n.seconds, offset), end - Math.max(n.seconds, offset)); }
       controls(); tell('Playing. Listen or tap; no instrument is connected.');
     } catch (_) { if (token === generation) tell('Audio could not start. Use the readable note data or untimed actions.'); }
+  });
+  $('mote-silent').addEventListener('click', () => {
+    generation++; silence();
+    if (offset >= M.duration(chart)) offset = 0;
+    silent = true;
+    started = performance.now() / 1000 + (motionOn() && offset === 0 ? M.MOTE_LEAD : 0) - offset;
+    playing = true; controls(); tell('Playing silently. Tap when ready, or choose Next note for untimed practice.');
   });
   $('pause').addEventListener('click', () => { generation++; offset = time(); silence(); playing = false; controls(); tell('Paused. Resume keeps your place in this tab.'); });
   $('stop').addEventListener('click', () => { stop(); tell('Stopped and practice reset.'); });
   $('tap').addEventListener('click', () => {
     if (!playing) return;
-    const index = M.hit(chart, time(), used);
+    const index = M.hit(chart, playhead(), used);
     if (index === null) { tell('Between notes. Listen and try the next pulse.'); return; }
     used.push(index); game = M.effect(chart.notes[index], game); showGame(); tell('Note ' + (index + 1) + ' matched. Action: ' + chart.notes[index].action + '.');
   });

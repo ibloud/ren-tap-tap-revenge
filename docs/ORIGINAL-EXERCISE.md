@@ -37,3 +37,7 @@ Mappings are bounded portable JSON without device IDs. Recent input messages, a 
 ## Play It Forward warm-up: tester handoff
 
 Open the original exercise on the exact review build. Change the tempo to 96 BPM, apply the change, and activate **Next note — untimed** without using MIDI. Check that the note/action status is announced and the table is readable. Download the chart JSON, reset to the original motif, then reimport the saved file. Verify the 96 BPM tempo and all four notes return. On iPad, do this from Safari with VoiceOver and the Files picker, not a simulated upload. Record build/commit, device, OS, browser, focus/announcement behavior, and expected versus observed result. This is an original four-note exercise, not a cover, a physical controller test, or an automatic PIXIE import.
+
+## Optional Falling Motes view
+
+Open [Falling Motes](../lesson.html#mote-view) to show the same chart in a three-lane tunnel. The motes start small and near the horizon and reach the hit line at their existing chart time. Lane numbers are informational: one Tap control works in every lane. No missed-note penalty, motion requirement, artist media, device permission, or new timing format. Play tones or play silently; Pause, Stop, and untimed Next note still work. The motion respects the device's reduced-motion preference. Do not use the animated view as the only way to learn when a note occurs.
