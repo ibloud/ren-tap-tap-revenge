@@ -257,3 +257,20 @@ html:where(html.rhythm-lesson){scroll-padding-top:1rem}:where(html.rhythm-lesson
 @media (prefers-reduced-motion: reduce) {
   :where(html.rhythm-game) .btn,:where(html.rhythm-game)  .song-card { transition: none; }
 }
+
+/* Optional lesson view. Artwork is decorative; the existing lesson controls handle every cue. */
+#mote-view { min-inline-size: 0; font-size: 1.125rem; overflow-wrap: anywhere; }
+#mote-view summary { display: list-item; min-block-size: 56px; align-content: center; }
+#mote-view button { min-block-size: 56px; margin-block-start: .7rem; }
+.mote-board { position: relative; height: clamp(180px, 42vw, 260px); overflow: hidden; border: 2px solid #aab6d0; border-radius: .45rem; background: linear-gradient(#111925, #1b2e42); }
+.mote-board svg, #mote-cues { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mote-lanes { stroke: #91a8c6; stroke-width: 1.5; vector-effect: non-scaling-stroke; fill: none; }
+.mote-hit-line { stroke: #ffe482; stroke-width: 4; vector-effect: non-scaling-stroke; fill: none; }
+.mote-lane-labels { position: absolute; inset-inline: 5%; bottom: 2%; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); text-align: center; color: #ffe482; font-weight: 700; }
+.mote { position: absolute; left: var(--mote-x); top: var(--mote-y); width: 1.6rem; height: 1.6rem; display: grid; place-items: center; transform: translate(-50%, -50%) scale(var(--mote-scale)); border: 2px solid #fff; border-radius: 50%; background: #dce9ff; color: #0b1929; font: 700 1rem/1 system-ui,sans-serif; }
+.mote[hidden], .mote-static-note { display: none; }
+.mote-ready { background: #ffe482; border-style: double; outline: 2px solid #10151a; }
+@media (prefers-reduced-motion: reduce) {
+  #mote-cues { display: none; }
+  .mote-static-note { display: block; }
+}

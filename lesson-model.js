@@ -25,7 +25,15 @@
     return candidates.sort((a, b) => a.error - b.error)[0]?.index ?? null;
   }
   function effect(note, state) { return note.action === 'step' ? { ...state, steps: state.steps + 1 } : { ...state, pulses: state.pulses + 1 }; }
-  const api = { validate, original, timeline, duration, frequency, hit, effect };
+  const MOTE_LEAD = 1.2;
+  function moteFrame(note, at) {
+    const remaining = note.seconds - at;
+    if (remaining > MOTE_LEAD + 1e-9 || remaining < -.16) return null;
+    const progress = Math.max(0, Math.min(1, 1 - remaining / MOTE_LEAD));
+    const lane = note.pitch % 3 + 1;
+    return { lane, progress, x: 50 + (lane - 2) * (5 + 25 * progress), y: 12 + 70 * progress };
+  }
+  const api = { validate, original, timeline, duration, frequency, hit, effect, MOTE_LEAD, moteFrame };
   root.MusicCodeLesson = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window === 'undefined' ? globalThis : window);
