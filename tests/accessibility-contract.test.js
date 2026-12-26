@@ -11,7 +11,7 @@ const origin = 'https://ceo.loptrlab.com/ren-tap-tap-revenge/';
 test('one shared cached stylesheet and matching canonical, social and structured URLs', () => {
   for (const [file, suffix] of [['index.html',''], ['lesson.html','lesson.html'], ['visual-lesson.html','visual-lesson.html']]) {
     const html = read(file);
-    assert.deepEqual([...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m => m[1]), ['lesson.css?v=20261226-accessibility']);
+    assert.deepEqual([...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m => m[1]), ['lesson.css?v=20261226-accessibility-rhythm']);
     assert.equal(html.match(/<link rel="canonical" href="([^"]+)"/)[1], origin + suffix);
     assert.equal(html.match(/<meta property="og:url" content="([^"]+)"/)[1], origin + suffix);
     assert.ok(!html.includes('https://ibloud.github.io/ren-tap-tap-revenge/'));
@@ -51,4 +51,15 @@ test('reading size respects browser text settings and controls retain minimum si
   assert.match(css, /html\.rhythm-game\) \.song-card\s*\{[^}]*min-block-size: 48px;/);
   assert.match(css, /html\.rhythm-game\) #editorOverlay\s*\{[^}]*max-block-size:[^}]*overflow: auto;/);
   assert.match(css, /prefers-reduced-motion: reduce/);
+});
+
+
+test('related rhythm learning routes have reciprocal destinations and rights guidance', () => {
+  const lesson = read('lesson.html');
+  assert.match(lesson, /<section class="rhythm-routes" id="rhythm-learning" aria-labelledby="rhythm-learning-title">/);
+  for (const url of ['https://ceo.loptrlab.com/ren-rhapsody/journey.html#rhythm-learning', 'https://ceo.loptrlab.com/ren-rhapsody/play/', 'https://ceo.loptrlab.com/tarantula-clone-hero/', 'https://ceo.loptrlab.com/kujo-beatdown-beatsaber-map/game/', 'https://citizen-dj.labs.loc.gov/guide/', 'https://ceo.loptrlab.com/ecosystem/projects/pixie-creator/#archive']) {
+    assert.ok(lesson.includes('href="' + url + '"'), url);
+  }
+  for (const file of ['index.html', 'visual-lesson.html']) assert.ok(read(file).includes('href="lesson.html#rhythm-learning"'), file);
+  assert.match(lesson, /Artist songs remain credited listening references unless cleared/);
 });
