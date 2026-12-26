@@ -15,37 +15,39 @@
     <meta property="og:image:alt" content="The REN Experience rhythm-game project artwork">
     
     
-    <link rel="stylesheet" href="lesson.css">
+    <link rel="stylesheet" href="lesson.css?v=20261226-accessibility">
 
-<link rel="canonical" href="https://ibloud.github.io/ren-tap-tap-revenge/">
+<link rel="canonical" href="https://ceo.loptrlab.com/ren-tap-tap-revenge/">
 <meta name="description" content="A fan-made rhythm-game engine and chart editor concept inspired by Ren&#x27;s music.">
 <meta property="og:title" content="The REN Experience - Engine &amp; Chart Editor">
 <meta property="og:description" content="A fan-made rhythm-game engine and chart editor concept inspired by Ren&#x27;s music.">
-<meta property="og:url" content="https://ibloud.github.io/ren-tap-tap-revenge/">
+<meta property="og:url" content="https://ceo.loptrlab.com/ren-tap-tap-revenge/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The REN Experience">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The REN Experience - Engine &amp; Chart Editor">
 <meta name="twitter:description" content="A fan-made rhythm-game engine and chart editor concept inspired by Ren&#x27;s music.">
-<meta property="og:image" content="https://ibloud.github.io/ren-tap-tap-revenge/assets/social-preview.png">
-<meta name="twitter:image" content="https://ibloud.github.io/ren-tap-tap-revenge/assets/social-preview.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "The REN Experience - Engine & Chart Editor", "url": "https://ibloud.github.io/ren-tap-tap-revenge/", "description": "A fan-made rhythm-game engine and chart editor concept inspired by Ren's music."}</script>
+<meta property="og:image" content="https://ceo.loptrlab.com/ren-tap-tap-revenge/assets/social-preview.png">
+<meta name="twitter:image" content="https://ceo.loptrlab.com/ren-tap-tap-revenge/assets/social-preview.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "The REN Experience - Engine & Chart Editor", "url": "https://ceo.loptrlab.com/ren-tap-tap-revenge/", "description": "A fan-made rhythm-game engine and chart editor concept inspired by Ren's music."}</script>
 </head>
 <body>
 
     <div id="gameContainer">
-        <div id="hud" class="hidden">
+        <div id="hud" class="hidden" role="group" aria-label="Current score and combo">
             <div id="scoreDisplay">0</div>
             <div id="comboDisplay"></div>
         </div>
-        <button id="pauseBtn" class="hidden">PAUSE</button>
+        <button id="pauseBtn" type="button" class="hidden" aria-label="Pause game">PAUSE</button>
 
-        <canvas id="gameCanvas" width="450" height="750"></canvas>
+        <canvas id="gameCanvas" width="450" height="750" role="img" aria-label="Three-lane visual rhythm playfield" aria-describedby="game-canvas-description">Visual rhythm playfield. The original music/code lesson offers an untimed text-based practice route.</canvas>
+        <p id="game-canvas-description" class="visually-hidden">Timed visual note cues; nonvisual equivalents for every gameplay cue are not yet implemented. Use A, S and D for taps and holds, or the arrow keys for swipes. Escape pauses the game. The original lesson provides an untimed practice route.</p>
 
-        <div id="mainMenu" class="overlay">
-            <h1>The REN Experience</h1>
+        <div id="mainMenu" class="overlay" role="region" aria-labelledby="menu-heading">
+            <h1 id="menu-heading" tabindex="-1">The REN Experience</h1>
             <h2>Rhythm & Charting Engine</h2>
-            <p><a href="lesson.html" class="lesson-link">Play and edit the original music/code lesson →</a></p>
+            <p class="menu-intro">This independent, experimental canvas game uses timed visual cues. It does not yet offer nonvisual equivalents for every cue.</p>
+            <p><a href="lesson.html" class="lesson-link">Play and edit the original music/code lesson (untimed practice available) →</a></p>
             <p><a class="lesson-link" href="lesson.html#mote-view">Try Falling Motes →</a></p>
             <button class="btn" onclick="showSongSelect('play')">Play Tracks</button>
             <button class="btn purple" onclick="showSongSelect('edit')">Chart Editor</button>
@@ -55,38 +57,38 @@
             </div>
         </div>
 
-        <div id="songSelect" class="overlay hidden">
-            <h1 id="selectTitle">Select Track</h1>
+        <div id="songSelect" class="overlay hidden" role="region" aria-labelledby="selectTitle">
+            <h1 id="selectTitle" tabindex="-1">Select Track</h1>
             <h2 id="selectSubtitle">Choose Track to Play</h2>
             
-            <div class="song-card" onclick="selectTrack('chalk')">
-                <div>
-                    <h3>Chalk Outlines</h3>
-                    <p>ACOUSTIC / SLOW</p>
-                </div>
-                <button class="track-select btn">SELECT</button>
-            </div>
+            <button type="button" class="song-card" onclick="selectTrack('chalk')">
+                <span class="song-card-text">
+                    <strong class="song-title">Chalk Outlines</strong>
+                    <span class="song-description">ACOUSTIC / SLOW</span>
+                </span>
+                <span class="track-select" aria-hidden="true">SELECT</span>
+            </button>
             
-            <div class="song-card" onclick="selectTrack('money')">
-                <div>
-                    <h3>Money Game Pt 2</h3>
-                    <p>HIP-HOP / MID</p>
-                </div>
-                <button class="track-select btn">SELECT</button>
-            </div>
+            <button type="button" class="song-card" onclick="selectTrack('money')">
+                <span class="song-card-text">
+                    <strong class="song-title">Money Game Pt 2</strong>
+                    <span class="song-description">HIP-HOP / MID</span>
+                </span>
+                <span class="track-select" aria-hidden="true">SELECT</span>
+            </button>
             
             <button class="track-back btn danger" onclick="showMainMenu()">Back</button>
         </div>
 
-        <div id="pauseMenu" class="overlay hidden">
-            <h1>Paused</h1>
+        <div id="pauseMenu" class="overlay hidden" role="region" aria-labelledby="pause-heading">
+            <h1 id="pause-heading" tabindex="-1">Paused</h1>
             <h2>Take a Breath</h2>
             <button class="btn" onclick="resumeGame()">Resume</button>
             <button class="btn danger" onclick="quitToMenu()">Quit</button>
         </div>
 
-        <div id="resultsMenu" class="overlay hidden">
-            <h1>Track Complete</h1>
+        <div id="resultsMenu" class="overlay hidden" role="region" aria-labelledby="results-heading">
+            <h1 id="results-heading" tabindex="-1">Track Complete</h1>
             <h2 id="resultsSongName"></h2>
             <div class="score-label">FINAL SCORE</div>
             <h2 id="finalScore" class="score-total">0</h2>
@@ -94,16 +96,17 @@
             <button class="btn danger" onclick="showMainMenu()">Main Menu</button>
         </div>
 
-        <div id="editorOverlay" class="hidden">
+        <div id="editorOverlay" class="hidden" role="region" aria-label="Chart editor">
             <div class="editor-row">
-                <span>REC TYPE: <b id="noteTypeDisplay" class="editor-note-type">TAP</b></span>
+                <span>REC TYPE: <b id="noteTypeDisplay" class="editor-note-type" aria-live="polite" aria-atomic="true">TAP</b></span>
                 <span>TIME: <b id="editorTimer">0.00s</b></span>
             </div>
             <div class="editor-row">
-                <button class="editor-button btn" onclick="toggleEditorNoteType()">Type [T]</button>
+                <button id="editor-type-button" class="editor-button btn" type="button" onclick="toggleEditorNoteType()" aria-label="Change recorded note type, shortcut T">Type [T]</button>
                 <button class="editor-button btn purple" onclick="exportBeatmap()">Export JSON</button>
                 <button class="editor-button btn danger" onclick="quitToMenu()">Exit</button>
             </div>
+            <label for="exportArea" class="export-label">Exported chart JSON</label>
             <textarea id="exportArea" readonly placeholder="Exported chart JSON will render here..."></textarea>
         </div>
     </div>
@@ -259,10 +262,11 @@
         }
 
         // Flow Navigation
-        function showMainMenu() {
+        function showMainMenu(moveFocus = true) {
             hideAllOverlays();
             document.getElementById('mainMenu').classList.remove('hidden');
             gameState = 'MENU';
+            if (moveFocus) document.getElementById('menu-heading').focus();
         }
         
         function showSongSelect(mode) {
@@ -272,6 +276,7 @@
             document.getElementById('selectTitle').innerText = mode === 'edit' ? "Chart Editor" : "Select Track";
             document.getElementById('selectSubtitle').innerText = mode === 'edit' ? "Choose Track to Chart" : "Choose Track to Play";
             gameState = 'MENU';
+            document.getElementById('selectTitle').focus();
         }
 
         function selectTrack(key) {
@@ -302,6 +307,7 @@
             
             audioStartTime = performance.now();
             gameState = 'PLAYING';
+            document.getElementById('pauseBtn').focus();
             updateUI();
         }
 
@@ -314,6 +320,7 @@
             
             audioStartTime = performance.now();
             gameState = 'EDITING';
+            document.getElementById('editor-type-button').focus();
         }
 
         function toggleEditorNoteType() {
@@ -345,7 +352,9 @@
             gameState = 'PAUSED';
             pauseStartTime = performance.now();
             hideAllOverlays();
+            document.getElementById('pauseBtn').classList.add('hidden');
             document.getElementById('pauseMenu').classList.remove('hidden');
+            document.getElementById('pause-heading').focus();
         }
         
         function resumeGame() {
@@ -353,6 +362,8 @@
             totalPausedTime += performance.now() - pauseStartTime;
             gameState = 'PLAYING';
             hideAllOverlays();
+            document.getElementById('pauseBtn').classList.remove('hidden');
+            document.getElementById('pauseBtn').focus();
         }
         
         function quitToMenu() {
@@ -372,6 +383,7 @@
             document.getElementById('finalScore').innerText = score.toLocaleString();
             hideAllOverlays();
             document.getElementById('resultsMenu').classList.remove('hidden');
+            document.getElementById('results-heading').focus();
         }
 
         function hideAllOverlays() {
@@ -421,6 +433,7 @@
 
         // Controls & Input Listener
         document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey || e.altKey || e.target?.matches?.('input, textarea, select, [contenteditable=true]')) return;
             let key = e.key.toLowerCase();
 
             if (gameState === 'EDITING') {
@@ -709,7 +722,7 @@
         }
 
         // Launch Engine
-        showMainMenu();
+        showMainMenu(false);
         requestAnimationFrame(gameLoop);
     </script>
 </body>
