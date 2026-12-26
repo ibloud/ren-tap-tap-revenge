@@ -310,3 +310,15 @@ html:where(html.rhythm-lesson){scroll-padding-top:1rem}:where(html.rhythm-lesson
   #mote-cues { display: none; }
   .mote-static-note { display: block; }
 }
+
+/* Related rhythm-learning routes: existing project palette and native links. */
+.rhythm-routes{font-size:1.25rem;line-height:1.7;overflow-wrap:anywhere;text-align:left}
+.rhythm-routes h2{font-size:clamp(1.7rem,4vw,2.25rem);line-height:1.2;margin:0 0 1rem}
+.rhythm-routes h3{font-size:1.5rem;line-height:1.3;margin:1.5rem 0 .8rem}
+.rhythm-route-list{list-style:none;margin:1.25rem 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.rhythm-route-list li{min-width:0;padding:1rem;margin:0;border:1px solid;border-radius:.5rem}
+.rhythm-routes p,.rhythm-route-list p{font-size:inherit;line-height:inherit;max-width:65ch;margin:.5em 0 1em}
+.rhythm-routes a{display:inline-block;min-block-size:48px;align-content:center;text-decoration:underline;text-underline-offset:.2em;max-width:100%;white-space:normal}
+.rhythm-routes a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(max-width:750px){.rhythm-route-list{grid-template-columns:minmax(0,1fr)}}
+.rhythm-route-list li{background:#1e2a35;border-color:#647482}
