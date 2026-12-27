@@ -48,7 +48,7 @@ Vanilla JavaScript (No dependencies)
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-Disclaimer: This is a fan-made prototype. All music, themes, and intellectual property related to Ren Gill belong to him and his respective labels. No copyright infringement is intended. If this project is ever distributed publicly, proper licensing for the music must be acquired from Ren's management.# ren-tap-tap-revenge
+Disclaimer: Ren Gill is credited for his creative work. All third-party images, music, recordings and other works remain with their respective rights holders. This independent, noncommercial educational demonstration implies no endorsement or license; any limited reference requires case-specific review, and commercial reuse requires clearance. Fair use is not automatic; credit individual creators and photographers where known and document specific permissions before distribution. [Official artist site](https://renmakesmusic.com/).# ren-tap-tap-revenge
 
 
 ## Original music/code exercise
